@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAT Prep: Mastering the Square</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #005A9C;
+            --secondary-color: #00A9E0;
+            --accent-color: #FFC107;
+            --tips-accent-color: #28a745;
+            --bg-color: #f8f9fa;
+            --text-color: #343a40;
+            --light-text: #6c757d;
+            --card-bg: #ffffff;
+            --border-color: #dee2e6;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            font-size: 17px;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        header h1 {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+        }
+        
+        header .subtitle {
+            font-size: 22px;
+            color: var(--light-text);
+            font-weight: 500;
+        }
+
+        .section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0, 90, 156, 0.08);
+            border: 1px solid var(--border-color);
+            margin-bottom: 40px;
+            overflow: hidden; /* Prevents margin collapse and contains children */
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        
+        .section-header .icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* Infographic Section */
+        .infographic-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px 0;
+            min-width: 100%;
+        }
+        .infographic-svg {
+            width: 100%;
+            max-width: 650px;
+            height: auto;
+        }
+        .infographic-svg .shape-stroke { stroke: var(--primary-color); }
+        .infographic-svg .shape-fill { fill: rgba(0, 90, 156, 0.1); }
+        .infographic-svg .accent-stroke { stroke: var(--danger-color); }
+        .infographic-svg .label-text { font-family: 'Inter', sans-serif; font-weight: 600; fill: var(--text-color); font-size: 14px; }
+        .infographic-svg .side-label { font-size: 18px; font-weight: 700; fill: var(--text-color); }
+        .infographic-svg .formula-text { font-family: 'Courier New', monospace; font-weight: 700; fill: var(--primary-color); font-size: 16px; }
+        .infographic-svg .helper-line { stroke: var(--light-text); stroke-dasharray: 4 4; }
+        .infographic-svg .perimeter-highlight { stroke: var(--tips-accent-color); stroke-opacity: 0.8; }
+
+        /* Formula Hub Section */
+        .formula-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .formula-card {
+            background-color: #e3f2fd;
+            border: 2px solid #90caf9;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .formula-card h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+        }
+        
+        .formula {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-color);
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Strategy & Tips Sections */
+        .strategy-card, .tip-card {
+            border-left-width: 5px;
+            border-left-style: solid;
+            padding: 24px;
+            margin-bottom: 16px;
+            border-radius: 0 8px 8px 0;
+        }
+        .strategy-card { background: #fffbeb; border-left-color: var(--accent-color); }
+        .tip-card { background: #eaf6ec; border-left-color: var(--tips-accent-color); }
+        
+        .strategy-card h4, .tip-card h4 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .strategy-card h4 { color: #856404; }
+        .tip-card h4 { color: #155724; }
+        
+        .strategy-card p, .tip-card p {
+            font-size: 16px;
+        }
+        .strategy-card p { color: #856404; }
+        .tip-card p { color: #155724; }
+
+        /* Interactive Explorer */
+        .explorer-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        #squareCanvas {
+            width: 100%;
+            height: auto;
+            max-width: 400px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .controls label {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        input[type="range"] {
+            flex-grow: 1;
+        }
+
+        #sideValue {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--secondary-color);
+            background: #e3f2fd;
+            padding: 4px 12px;
+            border-radius: 6px;
+            min-width: 60px;
+            text-align: center;
+        }
+        
+        .results-grid {
+            margin-top: 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .result-box {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+        
+        .result-box .label {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--light-text);
+        }
+        
+        .result-box .value {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* Practice Questions */
+        #progress-bar-container {
+            width: 100%;
+            background-color: var(--border-color);
+            border-radius: 10px;
+            margin-bottom: 12px;
+            height: 20px;
+            display: flex;
+            overflow: hidden;
+        }
+        .progress-segment {
+            height: 100%;
+            transition: width 0.4s ease-in-out;
+        }
+        #progress-bar-correct { background-color: var(--success-color); }
+        #progress-bar-incorrect { background-color: var(--danger-color); }
+
+        #score-display {
+            text-align: center;
+            font-weight: 600;
+            color: var(--light-text);
+            margin-bottom: 32px;
+            height: 20px; /* Reserve space */
+        }
+
+        .question-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+
+        .question-header {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .question-text p {
+            font-size: 19px;
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .option {
+            background: var(--bg-color);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 17px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .option:hover:not(.disabled) {
+            background: #e9ecef;
+            border-color: var(--secondary-color);
+        }
+        
+        .option.correct { background: var(--success-color); border-color: var(--success-color); color: white; }
+        .option.incorrect { background: var(--danger-color); border-color: var(--danger-color); color: white; }
+        .option.disabled { cursor: not-allowed; opacity: 0.7; }
+        
+        .feedback {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .feedback.show { display: block; }
+        
+        .feedback.correct { background: #eaf6ec; border: 1px solid var(--success-color); }
+        .feedback.incorrect { background: #fbebee; border: 1px solid var(--danger-color); }
+
+        .feedback-title {
+            font-weight: 700;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+        .feedback-title.correct { color: var(--success-color); }
+        .feedback-title.incorrect { color: var(--danger-color); }
+        .feedback-explanation { line-height: 1.8; }
+        .feedback-explanation p { margin-bottom: 0; }
+        .feedback-explanation .correct-answer-info { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #e0e0e0;}
+
+
+        .nav-button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 16px 32px;
+            font-size: 19px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            transition: background-color 0.2s ease;
+        }
+        
+        .nav-button:hover { background: #004a80; }
+        
+        .navigation {
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) {
+            .explorer-layout { grid-template-columns: 1fr; }
+            #squareCanvas { margin: 0 auto; }
+        }
+        
+        @media (max-width: 768px) {
+            body { font-size: 16px; }
+            header h1 { font-size: 36px; }
+            header .subtitle { font-size: 18px; }
+            .section { padding: 24px; }
+            .section-header { flex-wrap: wrap; }
+            .section-header h2 { font-size: 28px; }
+            .options { grid-template-columns: 1fr; }
+            .question-text p { font-size: 18px; }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Mastering the Square</h1>
+            <p class="subtitle">A core geometry concept for GAT success</p>
+        </header>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l.346.666L19.5 15.31l-7.5 4.33-7.5-4.33L11.654 3.356z"/><path d="M12 2.69v4.31m0 0l-7.5 4.33m7.5-4.33l7.5 4.33M4.5 15.31l7.5 4.33m0 0l7.5-4.33M12 22.01V17.7"/></svg>
+                </div>
+                <h2>Anatomy of a Square</h2>
+            </div>
+            <div class="infographic-container">
+                <svg viewBox="0 0 480 340" class="infographic-svg" preserveAspectRatio="xMidYMid meet">
+                    <defs>
+                        <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(0,169,224,0.4)" stroke-width="1"/>
+                        </pattern>
+                    </defs>
+                    <rect x="140" y="60" width="200" height="200" fill="url(#grid)" stroke-width="3" class="shape-stroke"/>
+                    
+                    <rect x="140" y="60" width="200" height="200" fill="none" stroke-width="6" class="perimeter-highlight"/>
+                    
+                    <line x1="140" y1="60" x2="340" y2="260" class="accent-stroke" stroke-width="2.5"/>
+
+                    <text x="240" y="50" text-anchor="middle" class="side-label">s</text>
+                    <text x="240" y="285" text-anchor="middle" class="side-label">s</text>
+                    <text x="120" y="165" text-anchor="middle" class="side-label">s</text>
+                    <text x="360" y="165" text-anchor="middle" class="side-label">s</text>
+
+                    <path d="M 140 250 L 150 250 L 150 260" stroke-width="2" fill="none" class="shape-stroke"/>
+                    <text x="158" y="255" font-size="12" class="label-text">90°</text>
+
+                    <line x1="180" y1="180" x2="80" y2="160" class="helper-line" stroke-width="2"/>
+                    <text x="75" y="150" text-anchor="end" class="label-text">Area</text>
+                    <text x="75" y="170" text-anchor="end" class="formula-text">A = s²</text>
+                    
+                    <line x1="280" y1="200" x2="400" y2="100" class="helper-line" stroke-width="2"/>
+                    <text x="405" y="95" text-anchor="start" class="label-text">Diagonal</text>
+                    <text x="405" y="115" text-anchor="start" class="formula-text">d = s√2</text>
+                    
+                    <text x="240" y="320" text-anchor="middle" class="label-text">Perimeter = 4s</text>
+                </svg>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                 <div class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/><path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"/></svg>
+                </div>
+                <h2>Formula Hub</h2>
+            </div>
+            <div class="formula-grid">
+                <div class="formula-card"><h4>Area (from side)</h4><div class="formula">A = s²</div></div>
+                <div class="formula-card"><h4>Perimeter</h4><div class="formula">P = 4s</div></div>
+                <div class="formula-card"><h4>Diagonal (from side)</h4><div class="formula">d = s√2</div></div>
+                <div class="formula-card"><h4>Area (from diagonal)</h4><div class="formula">A = d²/2</div></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                 <div class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                </div>
+                <h2>GAT Content Strategies</h2>
+            </div>
+            <div class="strategy-card">
+                <h4>🧠 Work Backwards</h4>
+                <p>If a question gives you the Area or Perimeter, immediately calculate the side length (s). This is almost always the first step. (e.g., If Area = 49, then s = √49 = 7).</p>
+            </div>
+            <div class="strategy-card">
+                <h4>🚀 Use the Diagonal Shortcut</h4>
+                <p>If a problem gives you the diagonal (d), don't waste time finding the side. Use the formula $A = d²/2$ directly to find the area. This is a massive time-saver.</p>
+            </div>
+            <div class="strategy-card">
+                <h4>🔍 Watch for Scaling Effects</h4>
+                <p>If you double the side of a square, the perimeter doubles (×2), but the area quadruples (×4). The GAT loves to test this concept. For example, if the side triples (×3), the area increases by a factor of 3² = 9.</p>
+            </div>
+             <div class="strategy-card">
+                <h4>🧩 Identify Squares in Complex Shapes</h4>
+                <p>GAT problems often combine shapes. Look for squares inscribed in circles or formed on coordinate planes. The properties of the square are the key to solving the larger problem.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                 <div class="icon" style="background-color: var(--tips-accent-color);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+                <h2>General Exam Tips</h2>
+            </div>
+            <div class="tip-card">
+                <h4>✏️ Draw It Out</h4>
+                <p>Always sketch the problem on your scratch paper. Visualizing the square, its dimensions, and any other shapes involved can reveal the solution path and prevent simple mistakes.</p>
+            </div>
+            <div class="tip-card">
+                <h4>❌ Eliminate Unlikely Answers</h4>
+                <p>Before calculating, look at the options. Can you eliminate any that are obviously too large or too small? This improves your chances if you need to guess and helps you spot your own calculation errors.</p>
+            </div>
+            <div class="tip-card">
+                <h4>⚠️ Read the Question Carefully</h4>
+                <p>Does the question ask for **area**, **perimeter**, or **side length**? A common trap is to calculate the area perfectly when the question was asking for the perimeter. Underline the key term.</p>
+            </div>
+             <div class="tip-card">
+                <h4>⏰ Manage Your Time</h4>
+                <p>Square problems on the GAT are usually quick. If a question seems overly complex, you might be missing a shortcut. If you're stuck, make an educated guess, mark the question, and move on.</p>
+            </div>
+        </section>
+        
+        <section class="section">
+             <div class="section-header">
+                <div class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/><path d="M22 12h-4"/><path d="M6 12H2"/><path d="M12 6V2"/><path d="M12 22v-4"/></svg>
+                </div>
+                <h2>Interactive Explorer</h2>
+            </div>
+            <div class="explorer-layout">
+                <canvas id="squareCanvas" width="400" height="400"></canvas>
+                <div class="controls">
+                    <label for="sideSlider">Adjust Side Length (s)</label>
+                    <div class="slider-container">
+                        <input type="range" id="sideSlider" min="1" max="20" value="10" step="0.5">
+                        <span id="sideValue">10</span>
+                    </div>
+                    <div class="results-grid">
+                        <div class="result-box">
+                            <div class="label">Perimeter (4s)</div>
+                            <div class="value" id="perimeterValue">40</div>
+                        </div>
+                        <div class="result-box">
+                            <div class="label">Area (s²)</div>
+                            <div class="value" id="areaValue">100</div>
+                        </div>
+                         <div class="result-box">
+                            <div class="label">Diagonal (s√2)</div>
+                            <div class="value" id="diagonalValue">14.14</div>
+                        </div>
+                        <div class="result-box">
+                            <div class="label">Area from Diagonal (d²/2)</div>
+                            <div class="value" id="areaFromDiagValue">100</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <h2>GAT Practice Problems</h2>
+            </div>
+            <div id="progress-bar-container">
+                <div id="progress-bar-correct" class="progress-segment"></div>
+                <div id="progress-bar-incorrect" class="progress-segment"></div>
+            </div>
+            <div id="score-display"></div>
+            
+            <div class="practice-questions">
+                </div>
+        </section>
+        
+        <div class="navigation">
+            <a href="#" class="nav-button">Return to Main Menu</a>
+        </div>
+    </div>
+
+    <script>
+        // --- Interactive Canvas ---
+        const canvas = document.getElementById('squareCanvas');
+        const ctx = canvas.getContext('2d');
+        const slider = document.getElementById('sideSlider');
+        
+        const sideValueEl = document.getElementById('sideValue');
+        const perimeterValueEl = document.getElementById('perimeterValue');
+        const areaValueEl = document.getElementById('areaValue');
+        const diagonalValueEl = document.getElementById('diagonalValue');
+        const areaFromDiagValueEl = document.getElementById('areaFromDiagValue');
+
+        function drawSquare(side) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const scale = 18;
+            const size = side * scale;
+            const offset = (canvas.width - size) / 2;
+            
+            ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--primary-color');
+            ctx.lineWidth = 3;
+            ctx.strokeRect(offset, offset, size, size);
+            
+            ctx.fillStyle = 'rgba(0, 90, 156, 0.1)';
+            ctx.fillRect(offset, offset, size, size);
+
+            ctx.beginPath();
+            ctx.moveTo(offset, offset);
+            ctx.lineTo(offset + size, offset + size);
+            ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--danger-color');
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            
+            ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text-color');
+            ctx.font = '600 16px Inter';
+            ctx.textAlign = 'center';
+            ctx.fillText(`s = ${side}`, canvas.width / 2, offset - 15);
+            
+            ctx.save();
+            ctx.translate(offset + size / 2, offset + size / 2);
+            ctx.rotate(Math.PI / 4);
+            ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--danger-color');
+            ctx.fillText(`d = ${(side * Math.sqrt(2)).toFixed(2)}`, 0, -10);
+            ctx.restore();
+        }
+
+        function updateCalculations(side) {
+            const perimeter = 4 * side;
+            const area = side * side;
+            const diagonal = side * Math.sqrt(2);
+            const areaFromDiag = (diagonal * diagonal) / 2;
+            
+            sideValueEl.textContent = side.toFixed(1);
+            perimeterValueEl.textContent = perimeter.toFixed(2);
+            areaValueEl.textContent = area.toFixed(2);
+            diagonalValueEl.textContent = diagonal.toFixed(2);
+            areaFromDiagValueEl.textContent = areaFromDiag.toFixed(2);
+        }
+
+        slider.addEventListener('input', () => {
+            const side = parseFloat(slider.value);
+            drawSquare(side);
+            updateCalculations(side);
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            drawSquare(parseFloat(slider.value));
+            updateCalculations(parseFloat(slider.value));
+            renderQuestions();
+        });
+
+
+        // --- Practice Problems ---
+        const practiceContainer = document.querySelector('.practice-questions');
+        const correctBar = document.getElementById('progress-bar-correct');
+        const incorrectBar = document.getElementById('progress-bar-incorrect');
+        const scoreDisplay = document.getElementById('score-display');
+        
+        const questions = [
+            { question: "A square has an area of 144 cm². What is its perimeter?", options: ["12 cm", "36 cm", "48 cm", "576 cm"], correct: "C", explanation: "First, find the side length (s) from the area. If Area = s² = 144, then s = √144 = 12 cm. Then, calculate the perimeter: P = 4s = 4 × 12 = 48 cm." },
+            { question: "The diagonal of a square painting is 10√2 inches. What is the area of the painting?", options: ["50 in²", "100 in²", "200 in²", "400 in²"], correct: "B", explanation: "Use the shortcut formula A = d²/2. Here, d = 10√2. So, A = (10√2)² / 2 = (100 × 2) / 2 = 200 / 2 = 100 in². Alternatively, if d = s√2, then 10√2 = s√2, so s = 10. Area = s² = 10² = 100 in²." },
+            { question: "If the side length of a square is increased by 50%, by what percentage does its area increase?", options: ["50%", "100%", "125%", "225%"], correct: "C", explanation: "Let the original side be s. The new side is 1.5s. The original area is s². The new area is (1.5s)² = 2.25s². The increase is 2.25s² - s² = 1.25s². As a percentage, this is a 125% increase." },
+            { question: "A square has vertices at coordinates (2, 1), (6, 1), (6, 5), and (2, 5). What is its area?", options: ["4 units²", "8 units²", "16 units²", "20 units²"], correct: "C", explanation: "Find the side length by calculating the distance between two adjacent points. The distance between (2, 1) and (6, 1) is 6 - 2 = 4 units. The area is s² = 4² = 16 square units." },
+            { question: "A square field with a perimeter of 80 meters needs to be seeded. If one bag of seeds covers 25 m², how many bags are required?", options: ["8 bags", "16 bags", "32 bags", "64 bags"], correct: "B", explanation: "First, find the side length from the perimeter: s = P / 4 = 80 / 4 = 20 m. Next, find the area: A = s² = 20² = 400 m². Finally, calculate the number of bags: 400 m² / 25 m²/bag = 16 bags." },
+            { question: "What is the length of the diagonal of a square with an area of 50 m²?", options: ["5 m", "5√2 m", "10 m", "10√2 m"], correct: "C", explanation: "Use the formula A = d²/2. Given A = 50, we have 50 = d²/2. Multiply by 2: 100 = d². Take the square root: d = √100 = 10 m." },
+            { question: "A square is perfectly inscribed within a circle of radius 7 cm. What is the area of the square?", options: ["49 cm²", "98 cm²", "140 cm²", "196 cm²"], correct: "B", explanation: "When a square is inscribed in a circle, the diagonal of the square is equal to the diameter of the circle. Diameter = 2 × radius = 2 × 7 = 14 cm. So, d = 14 cm. Area = d²/2 = 14²/2 = 196/2 = 98 cm²." },
+            { question: "A square room has an area of 64 m². A square carpet with a perimeter of 24 m is placed in the center. What area of the floor is not covered by the carpet?", options: ["28 m²", "36 m²", "40 m²", "55 m²"], correct: "A", explanation: "First, find the carpet's area. Its perimeter is 24 m, so its side is 24/4 = 6 m. The carpet's area is 6² = 36 m². The uncovered area is the room's area minus the carpet's area: 64 m² - 36 m² = 28 m²." },
+            { question: "The area of Square X is 9. The area of Square Y is 16. What is the ratio of the perimeter of Square X to the perimeter of Square Y?", options: ["3:4", "9:16", "2:3", "4:5"], correct: "A", explanation: "For Square X: Area = 9, so side s_x = 3. Perimeter P_x = 4 × 3 = 12. For Square Y: Area = 16, so side s_y = 4. Perimeter P_y = 4 × 4 = 16. The ratio is P_x : P_y = 12:16, which simplifies to 3:4." },
+            { question: "The cost of fencing a square plot at $15 per meter is $1200. What is the area of the plot?", options: ["400 m²", "600 m²", "800 m²", "1600 m²"], correct: "A", explanation: "First, find the perimeter from the cost. Perimeter = Total Cost / Cost per meter = $1200 / $15/m = 80 m. Next, find the side length: s = P / 4 = 80 / 4 = 20 m. Finally, calculate the area: A = s² = 20² = 400 m²." }
+        ];
+        
+        let answeredCount = 0;
+        let correctCount = 0;
+        let incorrectCount = 0;
+
+        function renderQuestions() {
+            let html = '';
+            questions.forEach((q, index) => {
+                const optionsHTML = q.options.map((opt, i) => {
+                    const optionLetter = String.fromCharCode(65 + i);
+                    return `<div class="option" onclick="checkAnswer(${index}, '${optionLetter}')">${optionLetter}) ${opt}</div>`;
+                }).join('');
+
+                html += `
+                    <article class="question-card" id="q${index}">
+                        <div class="question-header">Question ${index + 1} of ${questions.length}</div>
+                        <div class="question-text"><p>${q.question}</p></div>
+                        <div class="options" id="options${index}">${optionsHTML}</div>
+                        <div class="feedback" id="feedback${index}"></div>
+                    </article>
+                `;
+            });
+            practiceContainer.innerHTML = html;
+        }
+
+        function updateProgressBar() {
+            const correctPercent = (correctCount / questions.length) * 100;
+            const incorrectPercent = (incorrectCount / questions.length) * 100;
+            
+            correctBar.style.width = `${correctPercent}%`;
+            incorrectBar.style.width = `${incorrectPercent}%`;
+
+            const overallScorePercent = answeredCount > 0 ? (correctCount / answeredCount) * 100 : 0;
+            scoreDisplay.innerHTML = `
+                Score: ${correctCount} / ${answeredCount} (${overallScorePercent.toFixed(0)}%)
+                <span style="color: var(--success-color); margin-left:16px;">✓ ${correctCount}</span>
+                <span style="color: var(--danger-color); margin-left:8px;">✗ ${incorrectCount}</span>
+            `;
+        }
+
+        function checkAnswer(qIndex, selectedOptLetter) {
+            const questionData = questions[qIndex];
+            const feedbackEl = document.getElementById(`feedback${qIndex}`);
+            const optionsContainer = document.getElementById(`options${qIndex}`);
+            
+            if (optionsContainer.classList.contains('answered')) return;
+            optionsContainer.classList.add('answered');
+            
+            answeredCount++;
+            const isCorrect = selectedOptLetter === questionData.correct;
+
+            if (isCorrect) {
+                correctCount++;
+            } else {
+                incorrectCount++;
+            }
+            updateProgressBar();
+
+            let feedbackContent = '';
+            
+            if (!isCorrect) {
+                const correctIndex = questionData.correct.charCodeAt(0) - 65;
+                const correctOptionText = questionData.options[correctIndex];
+                feedbackContent += `<div class="correct-answer-info"><p>The correct answer was <strong>${questionData.correct}) ${correctOptionText}</strong>.</p></div>`;
+            }
+            feedbackContent += `<p>${questionData.explanation}</p>`;
+
+            Array.from(optionsContainer.children).forEach((opt, i) => {
+                const optLetter = String.fromCharCode(65 + i);
+                opt.classList.add('disabled');
+                if (optLetter === selectedOptLetter) {
+                    opt.classList.add(isCorrect ? 'correct' : 'incorrect');
+                } else if (optLetter === questionData.correct) {
+                    if(!isCorrect) opt.classList.add('correct');
+                }
+            });
+
+            feedbackEl.innerHTML = `
+                <div class="feedback-title ${isCorrect ? 'correct' : 'incorrect'}">${isCorrect ? '✓ Correct!' : '✗ Not Quite'}</div>
+                <div class="feedback-explanation">${feedbackContent}</div>
+            `;
+            feedbackEl.className = `feedback ${isCorrect ? 'correct' : 'incorrect'} show`;
+        }
+    </script>
+</body>
+</html>
